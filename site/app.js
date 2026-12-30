@@ -1,4 +1,4 @@
-/* Glamsterdam Ready: static single-page site. Hash routes, no tracking, no forms that collect data. */
+/* Glamsterdam Ready: static single-page site. Hash routes, no tracking. The only form is the Netlify enquiry form on the pricing page. */
 (function () {
   "use strict";
   var ACT = 1800974423; // 26 Jan 2027 14:40:23 GMT
@@ -348,7 +348,31 @@
     });
   };
 
-  pages["/pricing"] = function () {
+  var ENQUIRY_FORM = "<form class=\"enquiry\" id=\"enquiryForm\" name=\"enquiry\" method=\"POST\" action=\"/enquire-thanks.html\" data-netlify=\"true\" netlify-honeypot=\"bot-field\"><input type=\"hidden\" name=\"form-name\" value=\"enquiry\" />\n      <p class=\"hp\" aria-hidden=\"true\"><label>Leave this empty <input name=\"bot-field\" tabindex=\"-1\" autocomplete=\"off\" /></label></p>\n      <div class=\"grid two\">\n        <div class=\"field\"><label for=\"p-name\">Name</label><input id=\"p-name\" name=\"name\" type=\"text\" required maxlength=\"120\" autocomplete=\"name\" /></div>\n        <div class=\"field\"><label for=\"p-email\">Email</label><input id=\"p-email\" name=\"email\" type=\"email\" required maxlength=\"200\" autocomplete=\"email\" /></div>\n      </div>\n      <div class=\"field\"><label for=\"p-package\">Package</label><select id=\"p-package\" name=\"package\" required><option value=\"\">Choose a package…</option><option value=\"Audit Starter ($490 per contract)\" data-id=\"starter\">Audit Starter ($490 per contract)</option><option value=\"Audit Standard ($1,450 per engagement)\" data-id=\"standard\">Audit Standard ($1,450 per engagement)</option><option value=\"Audit Extended ($3,900 per protocol)\" data-id=\"extended\">Audit Extended ($3,900 per protocol)</option><option value=\"Readiness API (pay per call)\" data-id=\"api\">Readiness API (pay per call)</option><option value=\"Optimization work (from $120 per hour)\" data-id=\"optimize\">Optimization work (from $120 per hour)</option><option value=\"Not sure yet\" data-id=\"unsure\">Not sure yet</option></select></div>\n      <div class=\"field\"><label for=\"p-contract\">Contract address or repository <span class=\"muted\">(optional)</span></label><input id=\"p-contract\" name=\"contract\" type=\"text\" maxlength=\"300\" placeholder=\"0x… or https://github.com/…\" /></div>\n      <div class=\"field\"><label for=\"p-message\">Message</label><textarea id=\"p-message\" name=\"message\" required maxlength=\"4000\" rows=\"5\" placeholder=\"What do you deploy or call, and when? Which transactions matter most?\"></textarea></div>\n      <div class=\"notice warn small\"><b>Don't send secrets.</b> Never send private keys, seed phrases, passwords or API keys. A gas impact audit only needs public source code or contract addresses.</div>\n      <p class=\"muted small\">We use your name, email and message only to reply to this enquiry. Submissions are stored with Netlify, the site's host, and are not shared or used for marketing.</p><div class=\"row\"><button class=\"btn primary\" type=\"submit\">Send enquiry</button><a class=\"btn ghost\" href=\"/enquire.html\">Open as a page</a></div></form>";
+  function wireEnquiry(params) {
+    var f = document.getElementById("enquiryForm"); if (!f) return;
+    var sel = f.querySelector('select[name="package"]');
+    var pick = function (id) { var o = sel.querySelector('option[data-id="' + String(id).replace(/[^a-z]/g, "") + '"]'); if (o) sel.value = o.value; };
+    if (params && params.get("package")) { pick(params.get("package")); document.getElementById("enquire").scrollIntoView(); }
+    document.querySelectorAll("[data-enquire]").forEach(function (b) {
+      b.addEventListener("click", function () { pick(b.getAttribute("data-enquire")); document.getElementById("enquire").scrollIntoView({ behavior: "smooth" }); setTimeout(function () { f.querySelector('input[name="name"]').focus({ preventScroll: true }); }, 400); });
+    });
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!f.reportValidity()) return;
+      var btn = f.querySelector('button[type="submit"]'); btn.disabled = true; btn.textContent = "Sending…";
+      var body = new URLSearchParams(new FormData(f)).toString();
+      fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        document.getElementById("enquiryBox").innerHTML = '<div class="notice ok"><b>Thanks, your enquiry was sent.</b> We\'ll reply to the email address you gave.</div>';
+      }).catch(function () {
+        btn.disabled = false; btn.textContent = "Send enquiry";
+        toast("Could not send right now. Please try again, or use the enquiry page.", "bad");
+      });
+    });
+  }
+
+  pages["/pricing"] = function (params) {
     return load("offer").then(function (o) {
       app.innerHTML = backbar("Pricing") + head("Pricing", esc(o.window)) +
         '<div class="notice warn"><b>Proposed pricing, pending owner confirmation.</b> Prices and delivery times below are drafts and are not yet offered to anyone.</div>' +
@@ -356,10 +380,12 @@
           return '<div class="price-card' + (t.highlight ? " featured" : "") + '">' + (t.highlight ? '<span class="badge registered" style="align-self:flex-start">Suggested starting point</span>' : "") +
             "<h3 style=\"margin:0\">" + esc(t.name) + '</h3><div><span class="amount">' + esc(t.price) + '</span> <span class="unit">' + esc(t.unit) + "</span></div><ul>" +
             t.includes.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
-            t.excludes.map(function (x) { return '<div class="no">✕ ' + esc(x) + "</div>"; }).join("") + "</div>";
+            t.excludes.map(function (x) { return '<div class="no">✕ ' + esc(x) + "</div>"; }).join("") +
+            (t.id === "quick" ? '<a class="btn small" style="margin-top:auto;align-self:flex-start" href="#/audit">Run quick scan</a>' : '<button class="btn small' + (t.highlight ? " primary" : "") + '" style="margin-top:auto;align-self:flex-start" type="button" data-enquire="' + esc(t.id) + '">Enquire</button>') + "</div>";
         }).join("") + "</div>" +
-        '<div class="split" style="margin-top:16px"><div class="card"><h3>Every quote states</h3><ul>' + o.notIncluded.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" +
-        '<div class="card"><h3>Enquiries</h3><div class="placeholder"><b>Enquiries opening soon.</b> Audits are not being booked through this site yet. Meanwhile the <a href="#/audit">quick scan</a> and <a href="#/report">sample report</a> are free to use. This site has no forms and collects no personal data.</div></div></div>';
+        '<div class="card" style="margin-top:16px"><h3>Every quote states</h3><ul>' + o.notIncluded.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" +
+        '<div class="card" id="enquire" style="margin-top:16px"><h2 style="margin-top:0">Enquire about an audit</h2><p class="muted">Pick a package or ask a question. We reply by email.</p><div id="enquiryBox">' + ENQUIRY_FORM + "</div></div>";
+      wireEnquiry(params);
     });
   };
 

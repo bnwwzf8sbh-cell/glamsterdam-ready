@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Enquire about an audit · Glamsterdam Ready /\g</title>
+  <meta name="description" content="Enquire about a Glamsterdam gas impact audit, the readiness API or optimization work." />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>try{var t=localStorage.getItem('glam-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/#/" aria-label="Glamsterdam Ready home"><span class="logo">/\g</span><span class="brand-text"><strong>Glamsterdam Ready</strong><small>gas impact audits · Ethereum mainnet upgrade</small></span></a>
+  </header>
+  <main>
+    <div class="backbar"><a class="btn small ghost" id="backLink" href="/#/pricing">← Back</a><span class="crumb"><a href="/#/">Overview</a> / <a href="/#/pricing">Pricing</a> / <b>Enquire</b></span></div>
+    <div class="page-head"><div><h1>Enquire about an audit</h1><p>Tell us what you need before Amsterdam activates on 26 Jan 2027 14:40:23 GMT. Prices are on the <a href="/#/pricing">pricing page</a>.</p></div></div>
+    <form class="card enquiry" name="enquiry" method="POST" action="/enquire-thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="enquiry" />
+      <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+      <div class="grid two">
+        <div class="field"><label for="e-name">Name</label><input id="e-name" name="name" type="text" required maxlength="120" autocomplete="name" /></div>
+        <div class="field"><label for="e-email">Email</label><input id="e-email" name="email" type="email" required maxlength="200" autocomplete="email" /></div>
+      </div>
+      <div class="field"><label for="e-package">Package</label><select id="e-package" name="package" required><option value="">Choose a package…</option><option value="Audit Starter ($490 per contract)" data-id="starter">Audit Starter ($490 per contract)</option><option value="Audit Standard ($1,450 per engagement)" data-id="standard">Audit Standard ($1,450 per engagement)</option><option value="Audit Extended ($3,900 per protocol)" data-id="extended">Audit Extended ($3,900 per protocol)</option><option value="Readiness API (pay per call)" data-id="api">Readiness API (pay per call)</option><option value="Optimization work (from $120 per hour)" data-id="optimize">Optimization work (from $120 per hour)</option><option value="Not sure yet" data-id="unsure">Not sure yet</option></select></div>
+      <div class="field"><label for="e-contract">Contract address or repository <span class="muted">(optional)</span></label><input id="e-contract" name="contract" type="text" maxlength="300" placeholder="0x… or https://github.com/…" /></div>
+      <div class="field"><label for="e-message">Message</label><textarea id="e-message" name="message" required maxlength="4000" rows="5" placeholder="What do you deploy or call, and when? Which transactions matter most?"></textarea></div>
+      <div class="notice warn small"><b>Don't send secrets.</b> Never send private keys, seed phrases, passwords or API keys. A gas impact audit only needs public source code or contract addresses.</div>
+      <p class="muted small">We use your name, email and message only to reply to this enquiry. Submissions are stored with Netlify, the site's host, and are not shared or used for marketing.</p>
+      <button class="btn primary" type="submit">Send enquiry</button>
+    </form>
+  </main>
+  <footer class="footer"><div><strong>Glamsterdam Ready (/\g)</strong> · independent readiness tooling. Not affiliated with the Ethereum Foundation or any client team. Not a security audit.</div></footer>
+  <script src="./enquire.js"></script>
+</body>
+</html>

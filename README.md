@@ -15,6 +15,7 @@ A sellable suite for the Ethereum Amsterdam (Glamsterdam) upgrade, activating on
 | `offer/` | [Draft offer](offer/OFFER.md) with **proposed** prices for the owner to confirm |
 | `reports/` | Sample reports: HybridHash (mainnet contract) and the RiskProbe hardcoded-gas demo |
 | `site/` | The static website as deployed to https://genesis-glamsterdam.netlify.app (no build step; `netlify.toml` publishes the folder) |
+| `site/enquire.html` | Enquiry form (Netlify Forms, form name `enquiry`, honeypot `bot-field`); the same form is embedded on the pricing page. Submissions are stored in the Netlify project's Forms tab |
 | `docs/screens/` | Screenshots of the live site |
 | `data/` | Measured results and monitor snapshots used by everything above |
 

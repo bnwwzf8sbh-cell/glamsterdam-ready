@@ -38,11 +38,21 @@ class SiteTests(unittest.TestCase):
                 self.assertNotRegex(t, re.compile(r"testimonial|trusted by|our clients", re.I), str(p))
         self.assertIn("Not affiliated with the Ethereum Foundation", (SITE / "index.html").read_text())
 
-    def test_no_data_collecting_forms(self):
-        html = (SITE / "index.html").read_text() + (SITE / "app.js").read_text()
-        self.assertNotIn("<form action", html)
-        self.assertNotRegex(html, r'type="(email|tel|password)"')
-        self.assertIn("form-action 'none'", (SITE / "netlify.toml").read_text())
+    def test_enquiry_form_is_netlify_with_honeypot(self):
+        idx = (SITE / "index.html").read_text()
+        page = (SITE / "enquire.html").read_text()
+        js = (SITE / "app.js").read_text().replace(chr(92) + '"', '"')
+        for html in (idx, page):
+            self.assertIn('name="enquiry"', html)
+            self.assertIn('data-netlify="true"', html)
+            self.assertIn('netlify-honeypot="bot-field"', html)
+        for field in ('name="name"', 'name="email"', 'name="package"', 'name="contract"', 'name="message"', 'name="bot-field"'):
+            self.assertIn(field, page); self.assertIn(field, idx); self.assertIn(field, js)
+        self.assertIn("seed phrases", page)
+        self.assertNotIn("localhost", js)
+        self.assertNotRegex(idx + page + js, r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}")  # no published email address
+        self.assertIn("form-action 'self'", (SITE / "netlify.toml").read_text())
+        self.assertNotRegex(idx + page + js, r"(?i)x\.com|twitter")
 
     def test_pricing_marked_proposed(self):
         offer = json.loads((SITE / "data/offer.json").read_text())
