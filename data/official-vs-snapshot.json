@@ -1,0 +1,292 @@
+{
+  "snapshotClient": "besu/v26.12-develop-645cbad/linux-x86_64/openjdk-java-25",
+  "officialClient": "besu/v26.12.1/linux-x86_64/openjdk-java-25",
+  "transactions": 33,
+  "identical": 31,
+  "differences": [
+    {
+      "name": "BALANCE of 10 cold accounts",
+      "snapPre": 55018,
+      "snapPost": 53030,
+      "offPre": 55030,
+      "offPost": 53006,
+      "same": false
+    },
+    {
+      "name": "vault proposeWithdraw",
+      "snapPre": 118318,
+      "snapPost": 464098,
+      "offPre": 118306,
+      "offPost": 464086,
+      "same": false
+    }
+  ],
+  "allOfficialSucceeded": true,
+  "officialRebroadcasts": 0,
+  "rows": [
+    {
+      "name": "eth transfer to existing EOA",
+      "snapPre": 21000,
+      "snapPost": 21000,
+      "offPre": 21000,
+      "offPost": 21000,
+      "same": true
+    },
+    {
+      "name": "eth transfer to new account",
+      "snapPre": 21000,
+      "snapPost": 204600,
+      "offPre": 21000,
+      "offPost": 204600,
+      "same": true
+    },
+    {
+      "name": "self-transfer",
+      "snapPre": 21000,
+      "snapPost": 12000,
+      "offPre": 21000,
+      "offPost": 12000,
+      "same": true
+    },
+    {
+      "name": "calldata 1 KiB non-zero to EOA",
+      "snapPre": 61960,
+      "snapPost": 80536,
+      "offPre": 61960,
+      "offPost": 80536,
+      "same": true
+    },
+    {
+      "name": "calldata 1 KiB zero to EOA",
+      "snapPre": 31240,
+      "snapPost": 80536,
+      "offPre": 31240,
+      "offPost": 80536,
+      "same": true
+    },
+    {
+      "name": "deploy GasProbe",
+      "snapPre": 420186,
+      "snapPost": 2832120,
+      "offPre": 420186,
+      "offPost": 2832120,
+      "same": true
+    },
+    {
+      "name": "SSTORE zero->non-zero",
+      "snapPre": 43814,
+      "snapPost": 125734,
+      "offPre": 43814,
+      "offPost": 125734,
+      "same": true
+    },
+    {
+      "name": "SSTORE non-zero->non-zero",
+      "snapPre": 26669,
+      "snapPost": 27769,
+      "offPre": 26669,
+      "offPost": 27769,
+      "same": true
+    },
+    {
+      "name": "SSTORE non-zero->zero (refund)",
+      "snapPre": 21792,
+      "snapPost": 22154,
+      "offPre": 21792,
+      "offPost": 22154,
+      "same": true
+    },
+    {
+      "name": "SSTORE 20 new slots",
+      "snapPre": 469208,
+      "snapPost": 2221608,
+      "offPre": 469208,
+      "offPost": 2221608,
+      "same": true
+    },
+    {
+      "name": "SLOAD 20 cold slots (tx)",
+      "snapPre": 69260,
+      "snapPost": 63260,
+      "offPre": 69260,
+      "offPost": 63260,
+      "same": true
+    },
+    {
+      "name": "keccak loop x200",
+      "snapPre": 64336,
+      "snapPost": 58336,
+      "offPre": 64336,
+      "offPost": 58336,
+      "same": true
+    },
+    {
+      "name": "emit 10 logs",
+      "snapPre": 36301,
+      "snapPost": 30301,
+      "offPre": 36301,
+      "offPost": 30301,
+      "same": true
+    },
+    {
+      "name": "CREATE child contract",
+      "snapPre": 99856,
+      "snapPost": 506330,
+      "offPre": 99856,
+      "offPost": 506330,
+      "same": true
+    },
+    {
+      "name": "BALANCE of 10 cold accounts",
+      "snapPre": 55018,
+      "snapPost": 53030,
+      "offPre": 55030,
+      "offPost": 53006,
+      "same": false
+    },
+    {
+      "name": "CALL with value to new account",
+      "snapPre": 56137,
+      "snapPost": 217437,
+      "offPre": 56137,
+      "offPost": 217437,
+      "same": true
+    },
+    {
+      "name": "calldata 4 KiB to contract",
+      "snapPre": 185700,
+      "snapPost": 281496,
+      "offPre": 185700,
+      "offPost": 281496,
+      "same": true
+    },
+    {
+      "name": "access-list tx: 20 cold reads, 5 keys listed",
+      "snapPre": 71160,
+      "snapPost": 77680,
+      "offPre": 71160,
+      "offPost": 77680,
+      "same": true
+    },
+    {
+      "name": "deploy HybridHash",
+      "snapPre": 1660625,
+      "snapPost": 11702513,
+      "offPre": 1660625,
+      "offPost": 11702513,
+      "same": true
+    },
+    {
+      "name": "HybridHash.hybrid(iter=20, len=64) as tx",
+      "snapPre": 3937094,
+      "snapPost": 3931094,
+      "offPre": 3937094,
+      "offPost": 3931094,
+      "same": true
+    },
+    {
+      "name": "HybridHash.sha512(64 bytes) as tx",
+      "snapPre": 432225,
+      "snapPost": 426225,
+      "offPre": 432225,
+      "offPost": 426225,
+      "same": true
+    },
+    {
+      "name": "deploy FabricV1Storage",
+      "snapPre": 286543,
+      "snapPost": 1860457,
+      "offPre": 286543,
+      "offPost": 1860457,
+      "same": true
+    },
+    {
+      "name": "FabricV1Storage.approve",
+      "snapPre": 43577,
+      "snapPost": 125597,
+      "offPre": 43577,
+      "offPost": 125597,
+      "same": true
+    },
+    {
+      "name": "FabricV1Storage.activate",
+      "snapPre": 26445,
+      "snapPost": 27645,
+      "offPre": 26445,
+      "offPost": 27645,
+      "same": true
+    },
+    {
+      "name": "FabricV1Storage.set",
+      "snapPre": 45742,
+      "snapPost": 127662,
+      "offPre": 45742,
+      "offPost": 127662,
+      "same": true
+    },
+    {
+      "name": "deploy ApprovalGatedVault",
+      "snapPre": 1210782,
+      "snapPost": 8419596,
+      "offPre": 1210782,
+      "offPost": 8419596,
+      "same": true
+    },
+    {
+      "name": "vault deposit 1 ETH",
+      "snapPre": 22491,
+      "snapPost": 22491,
+      "offPre": 22491,
+      "offPost": 22491,
+      "same": true
+    },
+    {
+      "name": "vault proposeWithdraw",
+      "snapPre": 118318,
+      "snapPost": 464098,
+      "offPre": 118306,
+      "offPost": 464086,
+      "same": false
+    },
+    {
+      "name": "vault approve",
+      "snapPre": 30578,
+      "snapPost": 31778,
+      "offPre": 30578,
+      "offPost": 31778,
+      "same": true
+    },
+    {
+      "name": "vault execute withdraw",
+      "snapPre": 42464,
+      "snapPost": 46364,
+      "offPre": 42464,
+      "offPost": 46364,
+      "same": true
+    },
+    {
+      "name": "vault proposeSetValue",
+      "snapPre": 80818,
+      "snapPost": 257758,
+      "offPre": 80818,
+      "offPost": 257758,
+      "same": true
+    },
+    {
+      "name": "vault approve (2)",
+      "snapPre": 30578,
+      "snapPost": 31778,
+      "offPre": 30578,
+      "offPost": 31778,
+      "same": true
+    },
+    {
+      "name": "vault execute setValue",
+      "snapPre": 52733,
+      "snapPost": 141853,
+      "offPre": 52733,
+      "offPost": 141853,
+      "same": true
+    }
+  ]
+}

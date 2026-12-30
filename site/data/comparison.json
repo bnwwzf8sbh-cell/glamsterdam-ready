@@ -1,0 +1,26 @@
+{
+ "snapshotClient": "besu/v26.12-develop-645cbad/linux-x86_64/openjdk-java-25",
+ "officialClient": "besu/v26.12.1/linux-x86_64/openjdk-java-25",
+ "transactions": 33,
+ "identical": 31,
+ "differences": [
+  {
+   "name": "BALANCE of 10 cold accounts",
+   "snapPre": 55018,
+   "snapPost": 53030,
+   "offPre": 55030,
+   "offPost": 53006,
+   "same": false
+  },
+  {
+   "name": "vault proposeWithdraw",
+   "snapPre": 118318,
+   "snapPost": 464098,
+   "offPre": 118306,
+   "offPost": 464086,
+   "same": false
+  }
+ ],
+ "allOfficialSucceeded": true,
+ "officialRebroadcasts": 0
+}

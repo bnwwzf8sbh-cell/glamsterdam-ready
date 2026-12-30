@@ -1,0 +1,42 @@
+{
+  "title": "RiskProbe",
+  "source": "../contracts/src/RiskProbe.sol",
+  "contracts": {
+    "rp": {
+      "artifact": "../contracts/out/RiskProbe.sol/RiskProbe.json",
+      "args": []
+    }
+  },
+  "transactions": [
+    {
+      "name": "deploy (creates a child Sink)",
+      "deploy": "rp"
+    },
+    {
+      "name": "callWithFixedGas(new slot, 60,000 gas)",
+      "contract": "rp",
+      "function": "callWithFixedGas",
+      "args": [
+        1,
+        60000
+      ]
+    },
+    {
+      "name": "callWithFixedGas(new slot, 150,000 gas)",
+      "contract": "rp",
+      "function": "callWithFixedGas",
+      "args": [
+        2,
+        150000
+      ]
+    },
+    {
+      "name": "callWithAllGas(new slot)",
+      "contract": "rp",
+      "function": "callWithAllGas",
+      "args": [
+        3
+      ]
+    }
+  ]
+}

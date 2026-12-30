@@ -1,0 +1,207 @@
+{
+  "title": "RiskProbe",
+  "target": "source + local deployment",
+  "sourcePath": "RiskProbe.sol",
+  "findings": [
+    {
+      "id": "hardcoded-gas",
+      "severity": "high",
+      "title": "Hardcoded gas forwarded to a call",
+      "why": "A fixed gas amount that covered a callee's storage write before the fork may not after it. In our measured demo, a call forwarding exactly 60,000 gas to a function that writes a new storage slot succeeded before the fork and reverted after it.",
+      "fix": "Forward gasleft() (minus a reserve) or make the limit a configurable parameter; re-measure the callee on a post-fork network.",
+      "evidenceKey": "fixed-gas-call",
+      "count": 1,
+      "hits": [
+        {
+          "line": 17,
+          "code": "(bool ok,) = address(sink).call{gas: gasForCallee}(abi.encodeCall(Sink.write, (key)));"
+        }
+      ],
+      "evidence": {
+        "name": "RiskProbe: callWithFixedGas(new slot, 60,000 gas)",
+        "pre": 47758,
+        "post": 79856,
+        "delta": 32098,
+        "pct": 67.2,
+        "preStatus": 1,
+        "postStatus": 0,
+        "spec": "RiskProbe"
+      }
+    },
+    {
+      "id": "create",
+      "severity": "high",
+      "title": "Contract creation at runtime (new / CREATE / CREATE2)",
+      "why": "Creating contracts is charged for new code and a new account. A minimal CREATE went from 99,856 to 506,330 gas (+407%) in our measurements.",
+      "fix": "Use minimal proxies (EIP-1167) or clones of a shared implementation, deploy lazily, and batch factories off the hot path.",
+      "evidenceKey": "create-child",
+      "count": 1,
+      "hits": [
+        {
+          "line": 13,
+          "code": "constructor() { sink = new Sink(); }"
+        }
+      ],
+      "evidence": {
+        "name": "CREATE child contract",
+        "pre": 99856,
+        "post": 506330,
+        "delta": 406474,
+        "pct": 407.1,
+        "preStatus": 1,
+        "postStatus": 1,
+        "spec": null
+      }
+    },
+    {
+      "id": "storage-growth",
+      "severity": "medium",
+      "title": "Writes that create new storage slots",
+      "why": "Writing to a fresh slot carries a new state-creation charge. 20 new slots went from 469,208 to 2,221,608 gas in our measurements; updates to existing slots barely changed.",
+      "fix": "Pack values into fewer slots, reuse slots instead of allocating new ones, keep append-only data in events, and avoid per-user slot creation on hot paths.",
+      "evidenceKey": "sstore-many",
+      "count": 1,
+      "hits": [
+        {
+          "line": 7,
+          "code": "mapping(uint256 => uint256) public slots;"
+        }
+      ],
+      "evidence": {
+        "name": "SSTORE 20 new slots",
+        "pre": 469208,
+        "post": 2221608,
+        "delta": 1752400,
+        "pct": 373.5,
+        "preStatus": 1,
+        "postStatus": 1,
+        "spec": null
+      }
+    }
+  ],
+  "measured": [
+    {
+      "name": "RiskProbe: deploy (creates a child Sink)",
+      "pre": 489624,
+      "post": 3292618,
+      "delta": 2802994,
+      "pct": 572.5,
+      "preStatus": 1,
+      "postStatus": 1,
+      "spec": "RiskProbe",
+      "impact": "high"
+    },
+    {
+      "name": "RiskProbe: callWithFixedGas(new slot, 60,000 gas)",
+      "pre": 47758,
+      "post": 79856,
+      "delta": 32098,
+      "pct": 67.2,
+      "preStatus": 1,
+      "postStatus": 0,
+      "spec": "RiskProbe",
+      "impact": "critical"
+    },
+    {
+      "name": "RiskProbe: callWithFixedGas(new slot, 150,000 gas)",
+      "pre": 47770,
+      "post": 130090,
+      "delta": 82320,
+      "pct": 172.3,
+      "preStatus": 1,
+      "postStatus": 1,
+      "spec": "RiskProbe",
+      "impact": "high"
+    },
+    {
+      "name": "RiskProbe: callWithAllGas(new slot)",
+      "pre": 47452,
+      "post": 129772,
+      "delta": 82320,
+      "pct": 173.5,
+      "preStatus": 1,
+      "postStatus": 1,
+      "spec": "RiskProbe",
+      "impact": "high"
+    }
+  ],
+  "runtimeBytes": 1499,
+  "client": "besu/v26.12.1/linux-x86_64/openjdk-java-25",
+  "pureOnly": false,
+  "notes": [],
+  "broken": [
+    {
+      "name": "RiskProbe: callWithFixedGas(new slot, 60,000 gas)",
+      "pre": 47758,
+      "post": 79856,
+      "delta": 32098,
+      "pct": 67.2,
+      "preStatus": 1,
+      "postStatus": 0,
+      "spec": "RiskProbe",
+      "impact": "critical"
+    }
+  ],
+  "worst": {
+    "name": "RiskProbe: deploy (creates a child Sink)",
+    "pre": 489624,
+    "post": 3292618,
+    "delta": 2802994,
+    "pct": 572.5,
+    "preStatus": 1,
+    "postStatus": 1,
+    "spec": "RiskProbe",
+    "impact": "high"
+  },
+  "estimate": {
+    "runtimeBytes": 1499,
+    "pre": 381967,
+    "post": 2541894,
+    "kind": "estimate",
+    "basis": "linear fit over 4 measured deployments (runtime size vs gasUsed)"
+  },
+  "recommendations": [
+    {
+      "anchor": "deployments",
+      "title": "Budget for deployment cost before 26 Jan, or deploy before the fork",
+      "text": "Deploying this contract measured 489,624 gas before and 3,292,618 gas after the fork (+572.5%). If a redeploy is planned, doing it before activation or shrinking runtime code (split libraries, remove unused functions, use clones) avoids most of the increase. Contracts that are already deployed are not affected by this."
+    },
+    {
+      "anchor": "fixed-gas",
+      "title": "Fix transactions that stop working after the fork",
+      "text": "At least one sample transaction succeeded before the fork and reverted after it. Treat this as a blocker: remove hardcoded gas amounts on the failing path and re-test on a post-fork network."
+    },
+    {
+      "anchor": "fixed-gas",
+      "title": "Replace fixed gas amounts and 2,300-gas stipends",
+      "text": "Forward gasleft() or make limits configurable; use call{value: ...} with a reentrancy guard instead of transfer()/send()."
+    },
+    {
+      "anchor": "storage",
+      "title": "Reduce new storage slots on hot paths",
+      "text": "Pack fields, reuse slots, and move append-only history to events."
+    },
+    {
+      "anchor": "create",
+      "title": "Use clones or lazy deployment for runtime CREATE",
+      "text": "EIP-1167 minimal proxies cut the code that each creation pays for."
+    }
+  ],
+  "generatedAt": "2026-12-30 13:59 GMT",
+  "daysToActivation": 27,
+  "modelParams": {
+    "newSlotDelta": 87620,
+    "newAccountDelta": 183600,
+    "createChildDelta": 406474,
+    "baseTxDelta": -9000,
+    "deployFitPre": {
+      "intercept": 56235,
+      "perRuntimeByte": 217.3
+    },
+    "deployFitPost": {
+      "intercept": 215596,
+      "perRuntimeByte": 1551.9
+    }
+  },
+  "evidenceClient": "besu/v26.12.1/linux-x86_64/openjdk-java-25"
+}

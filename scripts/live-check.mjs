@@ -1,0 +1,25 @@
+import { spawn } from "node:child_process";
+import { mkdtempSync, writeFileSync } from "node:fs"; import { tmpdir } from "node:os"; import { join } from "node:path";
+const base = process.argv[2]; const port = 19334;
+const chrome = spawn("google-chrome", ["--headless=new","--no-sandbox","--disable-gpu",`--remote-debugging-port=${port}`,`--user-data-dir=${mkdtempSync(join(tmpdir(),"glc-"))}`,"about:blank"],{stdio:"ignore"});
+const sleep=(ms)=>new Promise(r=>setTimeout(r,ms)); let l;
+for(let i=0;i<50;i++){try{l=await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();break;}catch{await sleep(200);}}
+const ws=new WebSocket(l.find(t=>t.type==="page").webSocketDebuggerUrl); await new Promise(r=>ws.addEventListener("open",r));
+let id=0;const pend=new Map();ws.addEventListener("message",e=>{const m=JSON.parse(e.data);if(m.id&&pend.has(m.id)){pend.get(m.id)(m);pend.delete(m.id);}});
+const send=(method,params={})=>new Promise(res=>{const i=++id;pend.set(i,res);ws.send(JSON.stringify({id:i,method,params}));});
+const ev=async(x)=>(await send("Runtime.evaluate",{expression:x,awaitPromise:true,returnByValue:true})).result?.result?.value;
+await send("Page.enable"); await send("Runtime.enable"); await send("Log.enable");
+const errs=[]; ws.addEventListener("message",e=>{const m=JSON.parse(e.data); if(m.method==="Runtime.exceptionThrown") errs.push(m.params.exceptionDetails.text); if(m.method==="Log.entryAdded"&&m.params.entry.level==="error") errs.push(m.params.entry.text+" "+(m.params.entry.url||""));});
+await send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+await send("Page.navigate",{url:base+"/#/audit?addr=0x079c0ece1e13cc9b92427b8a569b78f8406abaa5"}); await sleep(6000);
+const audit=await ev('document.getElementById("scanOut").innerText.slice(0,300)');
+await send("Page.navigate",{url:base+"/#/monitor"}); await sleep(2000);
+await ev('document.getElementById("liveBtn").click()'); await sleep(5000);
+const mon=await ev('document.getElementById("liveOut").innerText');
+const h=await ev("document.documentElement.scrollHeight");
+const shot=await send("Page.captureScreenshot",{format:"png",captureBeyondViewport:true,clip:{x:0,y:0,width:1440,height:h,scale:1}});
+writeFileSync("screens-live/monitor-live-check-desktop.png",Buffer.from(shot.result.data,"base64"));
+await send("Page.navigate",{url:base+"/#/pricing"}); await sleep(2000);
+const pr=await ev('document.querySelector(".placeholder").innerText');
+const links=await ev('[...document.querySelectorAll("a,button")].filter(a=>a.tagName==="A"&&(!a.getAttribute("href")||a.getAttribute("href")==="#")).length');
+console.log(JSON.stringify({audit,mon,pr,emptyLinks:links,errs},null,1)); ws.close(); chrome.kill();

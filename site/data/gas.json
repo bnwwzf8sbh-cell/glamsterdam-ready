@@ -1,0 +1,445 @@
+{
+ "client": "besu/v26.12.1/linux-x86_64/openjdk-java-25",
+ "params": {
+  "newSlotDelta": 87620,
+  "newAccountDelta": 183600,
+  "createChildDelta": 406474,
+  "baseTxDelta": -9000,
+  "deployFitPre": {
+   "intercept": 56235,
+   "perRuntimeByte": 217.3
+  },
+  "deployFitPost": {
+   "intercept": 215596,
+   "perRuntimeByte": 1551.9
+  }
+ },
+ "deploys": [
+  {
+   "name": "deploy GasProbe",
+   "runtimeBytes": 1697,
+   "initcodeBytes": 1725,
+   "pre": 420186,
+   "post": 2832120
+  },
+  {
+   "name": "deploy HybridHash",
+   "runtimeBytes": 7433,
+   "initcodeBytes": 7461,
+   "pre": 1660625,
+   "post": 11702513
+  },
+  {
+   "name": "deploy FabricV1Storage",
+   "runtimeBytes": 1067,
+   "initcodeBytes": 1331,
+   "pre": 286543,
+   "post": 1860457
+  },
+  {
+   "name": "deploy ApprovalGatedVault",
+   "runtimeBytes": 5237,
+   "initcodeBytes": 5702,
+   "pre": 1210782,
+   "post": 8419596
+  }
+ ],
+ "rows": [
+  {
+   "name": "eth transfer to existing EOA",
+   "pre": 21000,
+   "post": 21000,
+   "delta": 0,
+   "pct": 0.0,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "eth transfer to new account",
+   "pre": 21000,
+   "post": 204600,
+   "delta": 183600,
+   "pct": 874.3,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "self-transfer",
+   "pre": 21000,
+   "post": 12000,
+   "delta": -9000,
+   "pct": -42.9,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "calldata 1 KiB non-zero to EOA",
+   "pre": 61960,
+   "post": 80536,
+   "delta": 18576,
+   "pct": 30.0,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "calldata 1 KiB zero to EOA",
+   "pre": 31240,
+   "post": 80536,
+   "delta": 49296,
+   "pct": 157.8,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "deploy GasProbe",
+   "pre": 420186,
+   "post": 2832120,
+   "delta": 2411934,
+   "pct": 574.0,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "SSTORE zero->non-zero",
+   "pre": 43814,
+   "post": 125734,
+   "delta": 81920,
+   "pct": 187.0,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "SSTORE non-zero->non-zero",
+   "pre": 26669,
+   "post": 27769,
+   "delta": 1100,
+   "pct": 4.1,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "SSTORE non-zero->zero (refund)",
+   "pre": 21792,
+   "post": 22154,
+   "delta": 362,
+   "pct": 1.7,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "SSTORE 20 new slots",
+   "pre": 469208,
+   "post": 2221608,
+   "delta": 1752400,
+   "pct": 373.5,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "SLOAD 20 cold slots (tx)",
+   "pre": 69260,
+   "post": 63260,
+   "delta": -6000,
+   "pct": -8.7,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "keccak loop x200",
+   "pre": 64336,
+   "post": 58336,
+   "delta": -6000,
+   "pct": -9.3,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "emit 10 logs",
+   "pre": 36301,
+   "post": 30301,
+   "delta": -6000,
+   "pct": -16.5,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "CREATE child contract",
+   "pre": 99856,
+   "post": 506330,
+   "delta": 406474,
+   "pct": 407.1,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "BALANCE of 10 cold accounts",
+   "pre": 55030,
+   "post": 53006,
+   "delta": -2024,
+   "pct": -3.7,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "CALL with value to new account",
+   "pre": 56137,
+   "post": 217437,
+   "delta": 161300,
+   "pct": 287.3,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "calldata 4 KiB to contract",
+   "pre": 185700,
+   "post": 281496,
+   "delta": 95796,
+   "pct": 51.6,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "access-list tx: 20 cold reads, 5 keys listed",
+   "pre": 71160,
+   "post": 77680,
+   "delta": 6520,
+   "pct": 9.2,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "deploy HybridHash",
+   "pre": 1660625,
+   "post": 11702513,
+   "delta": 10041888,
+   "pct": 604.7,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "HybridHash.hybrid(iter=20, len=64) as tx",
+   "pre": 3937094,
+   "post": 3931094,
+   "delta": -6000,
+   "pct": -0.2,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "HybridHash.sha512(64 bytes) as tx",
+   "pre": 432225,
+   "post": 426225,
+   "delta": -6000,
+   "pct": -1.4,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "deploy FabricV1Storage",
+   "pre": 286543,
+   "post": 1860457,
+   "delta": 1573914,
+   "pct": 549.3,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "FabricV1Storage.approve",
+   "pre": 43577,
+   "post": 125597,
+   "delta": 82020,
+   "pct": 188.2,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "FabricV1Storage.activate",
+   "pre": 26445,
+   "post": 27645,
+   "delta": 1200,
+   "pct": 4.5,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "FabricV1Storage.set",
+   "pre": 45742,
+   "post": 127662,
+   "delta": 81920,
+   "pct": 179.1,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "deploy ApprovalGatedVault",
+   "pre": 1210782,
+   "post": 8419596,
+   "delta": 7208814,
+   "pct": 595.4,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "vault deposit 1 ETH",
+   "pre": 22491,
+   "post": 22491,
+   "delta": 0,
+   "pct": 0.0,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "vault proposeWithdraw",
+   "pre": 118306,
+   "post": 464086,
+   "delta": 345780,
+   "pct": 292.3,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "vault approve",
+   "pre": 30578,
+   "post": 31778,
+   "delta": 1200,
+   "pct": 3.9,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "vault execute withdraw",
+   "pre": 42464,
+   "post": 46364,
+   "delta": 3900,
+   "pct": 9.2,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "vault proposeSetValue",
+   "pre": 80818,
+   "post": 257758,
+   "delta": 176940,
+   "pct": 218.9,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "vault approve (2)",
+   "pre": 30578,
+   "post": 31778,
+   "delta": 1200,
+   "pct": 3.9,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "vault execute setValue",
+   "pre": 52733,
+   "post": 141853,
+   "delta": 89120,
+   "pct": 169.0,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "HybridHash: deploy",
+   "pre": 1660625,
+   "post": 11702513,
+   "delta": 10041888,
+   "pct": 604.7,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "HybridHash: hybrid(iter=5, len=32)",
+   "pre": 2386112,
+   "post": 2380112,
+   "delta": -6000,
+   "pct": -0.3,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "HybridHash: hybrid(iter=20, len=64)",
+   "pre": 3937094,
+   "post": 3931094,
+   "delta": -6000,
+   "pct": -0.2,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "HybridHash: sha512(64 bytes)",
+   "pre": 432225,
+   "post": 426225,
+   "delta": -6000,
+   "pct": -1.4,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "HybridHash: sha512(1 KiB)",
+   "pre": 2697628,
+   "post": 2691628,
+   "delta": -6000,
+   "pct": -0.2,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "HybridHash: sha1(64 bytes)",
+   "pre": 227293,
+   "post": 221293,
+   "delta": -6000,
+   "pct": -2.6,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "HybridHash: hmacSha512(32-byte key, 64 bytes)",
+   "pre": 1459935,
+   "post": 1453935,
+   "delta": -6000,
+   "pct": -0.4,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "RiskProbe: deploy (creates a child Sink)",
+   "pre": 489624,
+   "post": 3292618,
+   "delta": 2802994,
+   "pct": 572.5,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "RiskProbe: callWithFixedGas(new slot, 60,000 gas)",
+   "pre": 47758,
+   "post": 79856,
+   "delta": 32098,
+   "pct": 67.2,
+   "preStatus": 1,
+   "postStatus": 0
+  },
+  {
+   "name": "RiskProbe: callWithFixedGas(new slot, 150,000 gas)",
+   "pre": 47770,
+   "post": 130090,
+   "delta": 82320,
+   "pct": 172.3,
+   "preStatus": 1,
+   "postStatus": 1
+  },
+  {
+   "name": "RiskProbe: callWithAllGas(new slot)",
+   "pre": 47452,
+   "post": 129772,
+   "delta": 82320,
+   "pct": 173.5,
+   "preStatus": 1,
+   "postStatus": 1
+  }
+ ]
+}

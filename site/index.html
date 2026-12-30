@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Glamsterdam Ready /\g · gas impact audits for the Amsterdam upgrade</title>
+  <meta name="description" content="Glamsterdam Ready (/\g): measured before/after gas impact audits, a readiness API and a mainnet readiness monitor for the Ethereum Amsterdam (Glamsterdam) upgrade on 26 Jan 2027." />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Ctext x='32' y='42' font-size='26' text-anchor='middle' fill='%236ea8ff' font-family='monospace'%3E/%5Cg%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>try{var t=localStorage.getItem('glam-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="Glamsterdam Ready home">
+      <span class="logo">/\g</span>
+      <span class="brand-text"><strong>Glamsterdam Ready</strong><small>gas impact audits · Ethereum mainnet upgrade</small></span>
+    </a>
+    <nav class="tabs" id="tabs" aria-label="Sections">
+      <a href="#/" data-tab="home">Overview</a>
+      <a href="#/audit" data-tab="audit">Audit</a>
+      <a href="#/report" data-tab="report">Sample report</a>
+      <a href="#/guide" data-tab="guide">Guide</a>
+      <a href="#/api" data-tab="api">API</a>
+      <a href="#/monitor" data-tab="monitor">Monitor</a>
+      <a href="#/pricing" data-tab="pricing">Pricing</a>
+      <a href="#/vault" data-tab="vault">Vault</a>
+    </nav>
+    <div class="top-actions">
+      <span class="net-pill" id="netPill" title="Amsterdam activation on Ethereum mainnet: 26 Jan 2027 14:40:23 GMT"><span class="dot ok"></span><span id="netLabel">Amsterdam · 26 Jan 2027</span></span>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme" title="Toggle theme">◐</button>
+      <a class="btn primary" href="#/audit">Run quick scan</a>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="footer">
+    <div>
+      <strong>Glamsterdam Ready (/\g)</strong> · independent readiness tooling for the Amsterdam (Glamsterdam) upgrade.
+      Not affiliated with the Ethereum Foundation or any client team. Not a security audit.
+    </div>
+    <div class="footer-links">
+      <a href="#/report">Sample report</a>
+      <a href="#/guide">Guide</a>
+      <a href="#/api">API</a>
+      <a href="#/pricing">Pricing</a>
+    </div>
+  </footer>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

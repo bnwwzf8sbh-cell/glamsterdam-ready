@@ -1,0 +1,278 @@
+{
+  "mode": "mainnet",
+  "readOnly": true,
+  "generated": 1798638951,
+  "generatedGmt": "2026-12-30 13:55:51 GMT",
+  "amsterdamTime": 1800974423,
+  "activationGmt": "2027-01-26 14:40:23 GMT",
+  "matchesSnapshotTime": true,
+  "activationSources": [
+    {
+      "source": "Besu PR #12351 \"Schedule Amsterdam on mainnet\" (merged 18 Dec 2026)",
+      "url": "https://github.com/besu-eth/besu/pull/12351",
+      "amsterdamTime": 1800974423,
+      "matchesSnapshot": true
+    },
+    {
+      "source": "Besu release 26.12.1 (21 Dec 2026)",
+      "url": "https://github.com/besu-eth/besu/releases/tag/26.12.1",
+      "amsterdamTime": 1800974423,
+      "matchesSnapshot": true
+    },
+    {
+      "source": "Geth v1.17.12 release notes and params/chainspecs/mainnet.json",
+      "url": "https://github.com/ethereum/go-ethereum/releases/tag/v1.17.12",
+      "amsterdamTime": 1800974423,
+      "matchesSnapshot": true
+    },
+    {
+      "source": "Nethermind mainnet chainspec src/Nethermind/Chains/foundation.json",
+      "url": "https://github.com/NethermindEth/nethermind/blob/master/src/Nethermind/Chains/foundation.json",
+      "amsterdamTime": 1800974423,
+      "matchesSnapshot": true
+    },
+    {
+      "source": "eth-clients/mainnet PR #20 (merged 18 Dec 2026)",
+      "url": "https://github.com/eth-clients/mainnet/pull/20",
+      "amsterdamTime": 1800974423,
+      "matchesSnapshot": true
+    },
+    {
+      "source": "consensus-specs configs/mainnet.yaml, GLOAS_FORK_EPOCH 505600",
+      "url": "https://github.com/ethereum/consensus-specs/blob/master/configs/mainnet.yaml",
+      "amsterdamTime": 1800974423,
+      "matchesSnapshot": true
+    }
+  ],
+  "activationMismatches": [],
+  "countdown": {
+    "seconds": 2335472,
+    "passed": false,
+    "days": 27,
+    "daysExact": 27.03,
+    "human": "27d 0h 44m 32s"
+  },
+  "state": "scheduled",
+  "currentFork": "BPO2",
+  "summary": {
+    "endpoints": 9,
+    "reachable": 8,
+    "onMainnet": 8,
+    "ethConfigSupported": 3,
+    "amsterdamScheduled": {
+      "yes": 1,
+      "no": 0,
+      "not reported": 2,
+      "unknown": 6
+    },
+    "highestBlock": 26743551,
+    "lowestBlock": 26743551
+  },
+  "endpoints": [
+    {
+      "endpoint": "https://ethereum-rpc.publicnode.com",
+      "reachable": true,
+      "clientVersion": "reth/v2.12.1-749867f/x86_64-unknown-linux-gnu",
+      "chainId": 1,
+      "isMainnet": true,
+      "blockNumber": 26743551,
+      "blockTime": 1798638947,
+      "blockTimeGmt": "2026-12-30 13:55:47 GMT",
+      "blockAgeSeconds": 4,
+      "ethConfig": "supported",
+      "ethConfigError": null,
+      "currentFork": "BPO2",
+      "currentForkActivation": 1767747671,
+      "currentForkId": "0x07c9462e",
+      "nextFork": "none reported",
+      "nextForkActivation": null,
+      "amsterdamScheduled": "not reported",
+      "amsterdamActive": "no",
+      "notes": [
+        "eth_config reports no next fork; the node may predate the mainnet schedule"
+      ]
+    },
+    {
+      "endpoint": "https://ethereum.publicnode.com",
+      "reachable": true,
+      "clientVersion": "reth/v2.12.1-749867f/x86_64-unknown-linux-gnu",
+      "chainId": 1,
+      "isMainnet": true,
+      "blockNumber": 26743551,
+      "blockTime": 1798638947,
+      "blockTimeGmt": "2026-12-30 13:55:47 GMT",
+      "blockAgeSeconds": 4,
+      "ethConfig": "supported",
+      "ethConfigError": null,
+      "currentFork": "BPO2",
+      "currentForkActivation": 1767747671,
+      "currentForkId": "0x07c9462e",
+      "nextFork": "none reported",
+      "nextForkActivation": null,
+      "amsterdamScheduled": "not reported",
+      "amsterdamActive": "no",
+      "notes": [
+        "eth_config reports no next fork; the node may predate the mainnet schedule"
+      ]
+    },
+    {
+      "endpoint": "https://eth.drpc.org",
+      "reachable": true,
+      "clientVersion": "Geth/v10.0.0/drpc",
+      "chainId": 1,
+      "isMainnet": true,
+      "blockNumber": 26743551,
+      "blockTime": 1798638947,
+      "blockTimeGmt": "2026-12-30 13:55:47 GMT",
+      "blockAgeSeconds": 4,
+      "ethConfig": "supported",
+      "ethConfigError": null,
+      "currentFork": "BPO2",
+      "currentForkActivation": 1767747671,
+      "currentForkId": "0x07c9462e",
+      "nextFork": "Amsterdam (Glamsterdam)",
+      "nextForkActivation": 1800974423,
+      "amsterdamScheduled": "yes",
+      "amsterdamActive": "no",
+      "notes": []
+    },
+    {
+      "endpoint": "https://cloudflare-eth.com",
+      "reachable": true,
+      "clientVersion": "cloudflare-ethereum",
+      "chainId": 1,
+      "isMainnet": true,
+      "blockNumber": 26743551,
+      "blockTime": 1798638947,
+      "blockTimeGmt": "2026-12-30 13:55:47 GMT",
+      "blockAgeSeconds": 4,
+      "ethConfig": "unsupported",
+      "ethConfigError": "Method not found",
+      "currentFork": "unknown",
+      "currentForkActivation": null,
+      "currentForkId": null,
+      "nextFork": "unknown",
+      "nextForkActivation": null,
+      "amsterdamScheduled": "unknown",
+      "amsterdamActive": "unknown",
+      "notes": [
+        "eth_config not available (Method not found); fork schedule unknown"
+      ]
+    },
+    {
+      "endpoint": "https://rpc.flashbots.net",
+      "reachable": true,
+      "clientVersion": "reth/v2.11.0-b9abbcc/x86_64-unknown-linux-gnu",
+      "chainId": 1,
+      "isMainnet": true,
+      "blockNumber": 26743551,
+      "blockTime": 1798638947,
+      "blockTimeGmt": "2026-12-30 13:55:47 GMT",
+      "blockAgeSeconds": 4,
+      "ethConfig": "unsupported",
+      "ethConfigError": "HTTP 403",
+      "currentFork": "unknown",
+      "currentForkActivation": null,
+      "currentForkId": null,
+      "nextFork": "unknown",
+      "nextForkActivation": null,
+      "amsterdamScheduled": "unknown",
+      "amsterdamActive": "unknown",
+      "notes": [
+        "eth_config not available (HTTP 403); fork schedule unknown"
+      ]
+    },
+    {
+      "endpoint": "https://mainnet.gateway.tenderly.co",
+      "reachable": true,
+      "clientVersion": "Tenderly/1.0",
+      "chainId": 1,
+      "isMainnet": true,
+      "blockNumber": 26743551,
+      "blockTime": 1798638947,
+      "blockTimeGmt": "2026-12-30 13:55:47 GMT",
+      "blockAgeSeconds": 4,
+      "ethConfig": "unsupported",
+      "ethConfigError": "method not found",
+      "currentFork": "unknown",
+      "currentForkActivation": null,
+      "currentForkId": null,
+      "nextFork": "unknown",
+      "nextForkActivation": null,
+      "amsterdamScheduled": "unknown",
+      "amsterdamActive": "unknown",
+      "notes": [
+        "eth_config not available (method not found); fork schedule unknown"
+      ]
+    },
+    {
+      "endpoint": "https://eth-mainnet.public.blastapi.io",
+      "reachable": true,
+      "clientVersion": "reth/v2.12.1-749867f/x86_64-unknown-linux-gnu",
+      "chainId": 1,
+      "isMainnet": true,
+      "blockNumber": 26743551,
+      "blockTime": 1798638947,
+      "blockTimeGmt": "2026-12-30 13:55:47 GMT",
+      "blockAgeSeconds": 4,
+      "ethConfig": "unsupported",
+      "ethConfigError": "HTTP 401",
+      "currentFork": "unknown",
+      "currentForkActivation": null,
+      "currentForkId": null,
+      "nextFork": "unknown",
+      "nextForkActivation": null,
+      "amsterdamScheduled": "unknown",
+      "amsterdamActive": "unknown",
+      "notes": [
+        "eth_config not available (HTTP 401); fork schedule unknown"
+      ]
+    },
+    {
+      "endpoint": "https://rpc.mevblocker.io",
+      "reachable": true,
+      "clientVersion": "MEVblocker",
+      "chainId": 1,
+      "isMainnet": true,
+      "blockNumber": 26743551,
+      "blockTime": 1798638947,
+      "blockTimeGmt": "2026-12-30 13:55:47 GMT",
+      "blockAgeSeconds": 4,
+      "ethConfig": "unsupported",
+      "ethConfigError": "The method eth_config does not exist/is not available",
+      "currentFork": "unknown",
+      "currentForkActivation": null,
+      "currentForkId": null,
+      "nextFork": "unknown",
+      "nextForkActivation": null,
+      "amsterdamScheduled": "unknown",
+      "amsterdamActive": "unknown",
+      "notes": [
+        "eth_config not available (The method eth_config does not exist/is not available); fork schedule unknown"
+      ]
+    },
+    {
+      "endpoint": "https://eth.merkle.io",
+      "reachable": false,
+      "clientVersion": "unknown",
+      "chainId": null,
+      "isMainnet": null,
+      "blockNumber": null,
+      "blockTime": null,
+      "blockTimeGmt": null,
+      "blockAgeSeconds": null,
+      "ethConfig": "unknown",
+      "ethConfigError": null,
+      "currentFork": "unknown",
+      "currentForkActivation": null,
+      "currentForkId": null,
+      "nextFork": "unknown",
+      "nextForkActivation": null,
+      "amsterdamScheduled": "unknown",
+      "amsterdamActive": "unknown",
+      "notes": [
+        "unreachable or refused: HTTP 429"
+      ]
+    }
+  ]
+}

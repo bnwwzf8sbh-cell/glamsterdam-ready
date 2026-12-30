@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "note": "Shared by the Python auditor (glamaudit) and the in-browser quick scan. Patterns are applied to Solidity source with comments and strings removed.",
+  "source": [
+    {
+      "id": "fixed-stipend",
+      "severity": "high",
+      "title": "Fixed 2,300-gas stipend (transfer / send)",
+      "pattern": "\\.(transfer|send)\\s*\\(",
+      "evidenceKey": "eth-to-new-account",
+      "why": "transfer() and send() forward only 2,300 gas. After Amsterdam a recipient contract that writes state cannot do it inside the stipend, and value sent to a brand-new account is charged account creation by the sender.",
+      "fix": "Use call{value: x}(\"\") with a reentrancy guard and checks-effects-interactions, or a pull-payment (withdraw) pattern."
+    },
+    {
+      "id": "hardcoded-gas",
+      "severity": "high",
+      "title": "Hardcoded gas forwarded to a call",
+      "pattern": "(\\{[^}]*\\bgas\\s*:|\\.gas\\s*\\()",
+      "evidenceKey": "fixed-gas-call",
+      "why": "A fixed gas amount that covered a callee's storage write before the fork may not after it. In our measured demo, a call forwarding exactly 60,000 gas to a function that writes a new storage slot succeeded before the fork and reverted after it.",
+      "fix": "Forward gasleft() (minus a reserve) or make the limit a configurable parameter; re-measure the callee on a post-fork network."
+    },
+    {
+      "id": "gasleft-threshold",
+      "severity": "medium",
+      "title": "Logic that depends on gasleft()",
+      "pattern": "gasleft\\s*\\(\\s*\\)",
+      "evidenceKey": "sstore-new",
+      "why": "Thresholds tuned to pre-fork costs (for example 'stop the loop when gasleft() < 50,000') can stop too early or too late when state creation is repriced.",
+      "fix": "Re-derive thresholds from post-fork measurements and keep a margin; prefer bounded batches."
+    },
+    {
+      "id": "create",
+      "severity": "high",
+      "title": "Contract creation at runtime (new / CREATE / CREATE2)",
+      "pattern": "(\\bnew\\s+[A-Z][A-Za-z0-9_]*\\s*[({]|\\bcreate2?\\s*\\()",
+      "evidenceKey": "create-child",
+      "why": "Creating contracts is charged for new code and a new account. A minimal CREATE went from 99,856 to 506,330 gas (+407%) in our measurements.",
+      "fix": "Use minimal proxies (EIP-1167) or clones of a shared implementation, deploy lazily, and batch factories off the hot path."
+    },
+    {
+      "id": "storage-growth",
+      "severity": "medium",
+      "title": "Writes that create new storage slots",
+      "pattern": "(\\bmapping\\s*\\(|\\.push\\s*\\(|\\bsstore\\s*\\()",
+      "evidenceKey": "sstore-many",
+      "why": "Writing to a fresh slot carries a new state-creation charge. 20 new slots went from 469,208 to 2,221,608 gas in our measurements; updates to existing slots barely changed.",
+      "fix": "Pack values into fewer slots, reuse slots instead of allocating new ones, keep append-only data in events, and avoid per-user slot creation on hot paths."
+    },
+    {
+      "id": "value-call",
+      "severity": "medium",
+      "title": "ETH sent with call{value: ...}",
+      "pattern": "\\{[^}]*\\bvalue\\s*:",
+      "evidenceKey": "call-value-new",
+      "why": "Sending value to an address that has never existed creates an account. CALL with value to a new account went from 56,137 to 217,437 gas.",
+      "fix": "Expect higher cost for first-time recipients; budget gas for it or let recipients pull funds."
+    },
+    {
+      "id": "calldata-heavy",
+      "severity": "low",
+      "title": "Large calldata inputs (bytes / string calldata)",
+      "pattern": "\\b(bytes|string)\\s+calldata\\b",
+      "evidenceKey": "calldata-zero",
+      "why": "The calldata floor rose and zero bytes now cost the same as non-zero ones: 1 KiB of zero bytes went from 31,240 to 80,536 gas.",
+      "fix": "Compress inputs, send hashes or Merkle proofs instead of payloads, and do not rely on zero-byte padding being cheap."
+    },
+    {
+      "id": "block-gaslimit",
+      "severity": "low",
+      "title": "Assumptions about block.gaslimit",
+      "pattern": "block\\.gaslimit",
+      "evidenceKey": null,
+      "why": "Per-transaction gas is capped at 16,777,216 (EIP-7825) whatever the block limit, so code that sizes work from block.gaslimit can produce transactions that cannot be included.",
+      "fix": "Size batches so a single transaction stays well under 16,777,216 gas after the fork."
+    },
+    {
+      "id": "selfdestruct",
+      "severity": "info",
+      "title": "selfdestruct present",
+      "pattern": "\\bselfdestruct\\s*\\(",
+      "evidenceKey": null,
+      "why": "selfdestruct has been restricted since Cancun (EIP-6780) and should not be part of upgrade or cleanup logic.",
+      "fix": "Remove reliance on selfdestruct."
+    }
+  ],
+  "bytecode": [
+    {
+      "id": "bc-stipend",
+      "severity": "high",
+      "title": "2,300-gas stipend constant near a CALL",
+      "opcodes": "PUSH2 0x08fc before CALL"
+    },
+    {
+      "id": "bc-create",
+      "severity": "high",
+      "title": "CREATE / CREATE2 opcodes",
+      "opcodes": "0xf0 / 0xf5"
+    },
+    {
+      "id": "bc-sstore",
+      "severity": "medium",
+      "title": "SSTORE opcodes",
+      "opcodes": "0x55"
+    },
+    {
+      "id": "bc-selfdestruct",
+      "severity": "info",
+      "title": "SELFDESTRUCT opcode",
+      "opcodes": "0xff"
+    }
+  ]
+}

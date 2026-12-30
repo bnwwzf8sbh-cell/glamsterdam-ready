@@ -1,0 +1,72 @@
+{
+  "title": "HybridHash",
+  "source": "/workspace/hybrid-hash-contract/src/HybridHash.sol",
+  "mainnetAddress": "0x079c0ece1e13cc9b92427b8a569b78f8406abaa5",
+  "contracts": {
+    "hh": {
+      "artifact": "/workspace/hybrid-hash-contract/out/HybridHash.sol/HybridHash.json",
+      "args": []
+    }
+  },
+  "transactions": [
+    {
+      "name": "deploy",
+      "deploy": "hh"
+    },
+    {
+      "name": "hybrid(iter=5, len=32)",
+      "contract": "hh",
+      "function": "hybrid",
+      "args": [
+        "0x70617373776f7264",
+        "0x73616c7473616c74",
+        5,
+        32
+      ]
+    },
+    {
+      "name": "hybrid(iter=20, len=64)",
+      "contract": "hh",
+      "function": "hybrid",
+      "args": [
+        "0x70617373776f7264",
+        "0x73616c7473616c74",
+        20,
+        64
+      ]
+    },
+    {
+      "name": "sha512(64 bytes)",
+      "contract": "hh",
+      "function": "sha512",
+      "args": [
+        "0x11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+      ]
+    },
+    {
+      "name": "sha512(1 KiB)",
+      "contract": "hh",
+      "function": "sha512",
+      "args": [
+        "0xabababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab"
+      ]
+    },
+    {
+      "name": "sha1(64 bytes)",
+      "contract": "hh",
+      "function": "sha1",
+      "args": [
+        "0x11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+      ]
+    },
+    {
+      "name": "hmacSha512(32-byte key, 64 bytes)",
+      "contract": "hh",
+      "function": "hmacSha512",
+      "args": [
+        "0x2222222222222222222222222222222222222222222222222222222222222222",
+        "0x11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+      ]
+    }
+  ]
+}

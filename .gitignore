@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.log
+out/
+cache/
+network/
+node_modules/
+*.zip
+*.tar.gz
+besu-official/
+.env*
+.netlify/
+screens/
+screens-live/
+deploy-site/
