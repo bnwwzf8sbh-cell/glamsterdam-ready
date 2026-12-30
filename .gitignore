@@ -10,6 +10,6 @@ node_modules/
 besu-official/
 .env*
 .netlify/
-screens/
-screens-live/
-deploy-site/
+/screens/
+/screens-live/
+/deploy-site/
